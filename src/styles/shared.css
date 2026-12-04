@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+body {
+  transition: background 0.2s ease;
+}
+
+/* ---------- 共用画布与特效层 ---------- */
+#sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+#cv {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+
+body.mode-ugly #sky::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 280px;
+  background: radial-gradient(
+    ellipse 72% 105% at 50% 128%,
+    rgba(255, 215, 0, 0.2),
+    rgba(160, 32, 240, 0.2) 46%,
+    rgba(160, 32, 240, 0) 76%
+  );
+  pointer-events: none;
+}
+
+.pop {
+  position: absolute;
+  font-size: 20px;
+  font-weight: bold;
+  font-style: italic;
+  color: #ffd700;
+  white-space: nowrap;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 3px 3px 0 #a020f0;
+  z-index: 98;
+  pointer-events: none;
+  animation: popup 0.95s ease-out forwards;
+}
+
+@keyframes popup {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -160%) scale(1.8) rotate(14deg);
+  }
+}
+
+.flash {
+  position: fixed;
+  left: 50%;
+  bottom: 20%;
+  z-index: 300;
+  pointer-events: none;
+  font-family: "Comic Sans MS", "PingFang SC", sans-serif;
+  font-size: 21px;
+  color: #ffd700;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px #000;
+  text-shadow: 2px 2px 0 #a020f0;
+  animation: flashIn 1.9s ease-out forwards;
+}
+
+@keyframes flashIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px) rotate(-3deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(1deg);
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -16px) rotate(-1deg);
+  }
+}
+
+/* ---------- 首次 60% 弹窗 ---------- */
+#modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(6, 0, 12, 0.65);
+}
+
+#modal.show {
+  display: flex;
+  animation: fadeIn 0.16s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.m-box {
+  width: min(424px, 92vw);
+  background: #070707;
+  border: 5px solid #ffd700;
+  padding: 22px 24px 20px;
+  text-align: center;
+  transform: rotate(-1.5deg);
+  animation: mIn 0.22s cubic-bezier(0.2, 1.6, 0.5, 1);
+  box-shadow: 0 0 0 6px #000, 0 0 50px rgba(160, 32, 240, 0.55);
+}
+
+@keyframes mIn {
+  from {
+    transform: rotate(-4deg) scale(0.9);
+  }
+  to {
+    transform: rotate(-1.5deg) scale(1);
+  }
+}
+
+.m-title {
+  font-family: "Comic Sans MS", "PingFang SC", cursive;
+  font-size: 27px;
+  color: #ffd700;
+  margin: 0;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0 #a020f0;
+}
+
+.m-sub {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  color: #b06cff;
+  letter-spacing: 0.16em;
+  margin: 9px 0 0;
+}
+
+.m-ask {
+  font-family: "Comic Sans MS", "PingFang SC", cursive;
+  font-size: 15px;
+  color: #ffd700;
+  margin: 17px 0 19px;
+}
+
+.m-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.m-btn {
+  font-family: "Comic Sans MS", "PingFang SC", cursive;
+  font-size: 15px;
+  padding: 8px 28px;
+  cursor: pointer;
+  border: 4px ridge #ffd700;
+}
+
+.m-yes {
+  background: #ffd700;
+  color: #3d0061;
+}
+
+.m-no {
+  background: #3d0061;
+  color: #ffd700;
+}
+
+.m-btn:hover {
+  filter: brightness(1.15);
+}
+
+.m-btn:active {
+  transform: translate(1px, 1px);
+}
+
+/* ---------- 换台幕布与崩回抖动 ---------- */
+#veil {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.17s ease;
+}
+
+#veil.on {
+  opacity: 1;
+}
+
+#veil.veil-light {
+  background: #fdfbf7;
+}
+
+#veil.veil-dark {
+  background: #000;
+}
+
+body.crash #ui-clean {
+  animation: crashAnim 0.3s steps(3) 1;
+}
+
+@keyframes crashAnim {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  30% {
+    transform: translate(-7px, 4px) rotate(-0.6deg);
+  }
+  60% {
+    transform: translate(6px, -5px) rotate(0.5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}

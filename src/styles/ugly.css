@@ -1,0 +1,519 @@
+/* ---------- 丑版（故意刺眼的黑底紫金瞎写风） ---------- */
+#ui-ugly {
+  position: fixed;
+  inset: 0;
+  background-color: #000;
+  background-image: radial-gradient(circle at 50% 34%, #4a0a78 0%, #1a0028 40%, #000 74%),
+    repeating-linear-gradient(45deg, rgba(255, 215, 0, 0.055) 0 2px, transparent 2px 15px);
+  font-family: "Comic Sans MS", "Chalkboard SE", "PingFang SC", Impact, sans-serif;
+  color: #ffd700;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  --title-tilt: -2deg;
+  --charge-scale: 1;
+}
+
+body.mode-clean #ui-ugly {
+  display: none;
+}
+
+#title {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  margin: 0;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 48px;
+  font-style: italic;
+  letter-spacing: 5px;
+  color: #ffd700;
+  -webkit-text-stroke: 2px #a020f0;
+  text-shadow: 4px 4px 0 #6a0dad, 9px 9px 0 #000, 0 0 34px #b06cff;
+  transform: translateX(-50%) rotate(var(--title-tilt));
+  transition: transform 0.14s cubic-bezier(0.2, 1.8, 0.4, 1);
+  z-index: 6;
+  pointer-events: none;
+}
+
+#ticker {
+  position: absolute;
+  top: 94px;
+  left: 0;
+  right: 0;
+  height: 32px;
+  line-height: 26px;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, #2a0044 0 18px, #170029 18px 36px);
+  border-top: 3px double #ffd700;
+  border-bottom: 3px double #ffd700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #b06cff;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+#ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: roll var(--ticker-dur, 18s) linear infinite;
+}
+
+@keyframes roll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+body.snap #ticker span {
+  animation-delay: -7s;
+}
+
+body.snap .pop {
+  animation: none;
+  opacity: 0.9;
+  transform: translate(-50%, -50%) rotate(-7deg);
+}
+
+#orange {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 186px;
+  height: 186px;
+  margin: -93px 0 0 -93px;
+  padding: 0;
+  border-radius: 50%;
+  border: 9px ridge #ffd700;
+  background: repeating-conic-gradient(from 0deg, #b06cff 0 18deg, #ffd700 18deg 36deg);
+  font-size: 94px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 7px #000, 0 0 44px #a020f0, inset 0 0 60px #000;
+  cursor: pointer;
+  z-index: 6;
+  outline: none;
+  animation: wob 2.4s ease-in-out infinite;
+}
+
+#orange:focus-visible {
+  box-shadow: 0 0 0 7px #ffd700, 0 0 65px #b06cff, inset 0 0 45px #000;
+}
+
+#orange:active,
+#orange.charging {
+  box-shadow: 0 0 0 7px #ffd700, 0 0 88px #ffd700, inset 0 0 70px #000;
+}
+
+#orange.charging {
+  animation: chargeShake 0.08s linear infinite;
+  transform: scale(var(--charge-scale));
+}
+
+@keyframes wob {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.07);
+  }
+}
+
+@keyframes chargeShake {
+  0% {
+    transform: translate(-3px, 2px) scale(var(--charge-scale)) rotate(-5deg);
+  }
+  50% {
+    transform: translate(3px, -2px) scale(var(--charge-scale)) rotate(5deg);
+  }
+  100% {
+    transform: translate(-2px, -2px) scale(var(--charge-scale)) rotate(-2deg);
+  }
+}
+
+#charge-bar-wrap {
+  position: absolute;
+  left: 50%;
+  top: calc(47% + 106px);
+  width: 170px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: #140021;
+  border: 2px solid #ffd700;
+  box-shadow: 2px 2px 0 #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 7;
+  transition: opacity 0.12s ease;
+}
+
+#charge-bar-wrap.show {
+  opacity: 1;
+}
+
+#charge-bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #b06cff, #ffd700, #ff4dff);
+}
+
+#hint {
+  position: absolute;
+  left: 50%;
+  top: calc(47% + 124px);
+  transform: translateX(-50%) rotate(-3deg);
+  font-size: 19px;
+  font-weight: bold;
+  font-style: italic;
+  letter-spacing: 2px;
+  color: #ffd700;
+  white-space: nowrap;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 2px 2px 0 #a020f0;
+  animation: hop 1.1s ease-in-out infinite;
+  z-index: 5;
+  pointer-events: none;
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) rotate(3deg) translateY(-7px);
+  }
+}
+
+.deco {
+  position: absolute;
+  font-size: 46px;
+  opacity: 0.5;
+  filter: drop-shadow(0 0 10px #a020f0);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- 千禧年牛皮癣假广告贴纸 ---------- */
+#ad-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.ad-sticker {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  max-width: 220px;
+  padding: 8px 11px;
+  background: repeating-linear-gradient(135deg, #2b004a 0 10px, #470075 10px 20px);
+  border: 3px dashed #ffd700;
+  box-shadow: 4px 4px 0 #000, 0 0 18px rgba(176, 108, 255, 0.7);
+  color: #ffd700;
+  text-align: left;
+  font-family: "Comic Sans MS", "PingFang SC", sans-serif;
+  animation: adPop 0.25s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+
+.ad-sticker:hover {
+  filter: brightness(1.18);
+  transform: scale(1.04) !important;
+}
+
+.ad-sticker.pos-top-left {
+  left: 14px;
+  top: 140px;
+  transform: rotate(-3.5deg);
+}
+
+.ad-sticker.pos-top-right {
+  right: 16px;
+  top: 142px;
+  transform: rotate(3deg);
+}
+
+.ad-sticker.pos-mid-right {
+  right: 18px;
+  top: 258px;
+  transform: rotate(-2.5deg);
+}
+
+.ad-sticker-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 1px 1px 0 #000;
+  margin-bottom: 3px;
+}
+
+.ad-sticker-body {
+  font-size: 12px;
+  color: #f3d6ff;
+  line-height: 1.35;
+}
+
+.ad-sticker-cta {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 2px 7px;
+  font-size: 12px;
+  font-weight: bold;
+  background: #ffd700;
+  color: #2b004a;
+  border: 2px solid #000;
+}
+
+@keyframes adPop {
+  from {
+    opacity: 0;
+    transform: scale(0.75) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- 顶部右侧工具小按钮 & 底部状态栏 ---------- */
+.ugly-top-tools {
+  position: fixed;
+  right: 14px;
+  top: 12px;
+  z-index: 60;
+  display: flex;
+  gap: 6px;
+}
+
+.ugly-mini {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  color: #ffd700;
+  background: #1a0033;
+  border: 2px solid #ffd700;
+  padding: 4px 8px;
+  cursor: pointer;
+  transform: rotate(1.6deg);
+  opacity: 0.78;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.ugly-mini:hover {
+  opacity: 1;
+  transform: rotate(-2deg) scale(1.06);
+  color: #fff;
+}
+
+#bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 48px;
+  z-index: 15;
+  background: repeating-linear-gradient(90deg, #2a0044 0 10px, #3d0061 10px 20px);
+  border-top: 4px dashed #ffd700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 1px 1px 0 #000;
+}
+
+#stats {
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+#stats b {
+  color: #b06cff;
+  font-size: 17px;
+}
+
+.bar-btns {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ugly-btn {
+  font-family: "Comic Sans MS", "PingFang SC", sans-serif;
+  font-size: 14px;
+  font-style: italic;
+  padding: 5px 13px;
+  cursor: pointer;
+  color: #ffd700;
+  background: repeating-linear-gradient(45deg, #3d0061 0 6px, #6a0dad 6px 12px);
+  border: 4px ridge #ffd700;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #000, inset 0 0 14px #000;
+  transform: rotate(2deg);
+  white-space: nowrap;
+}
+
+.ugly-btn:hover {
+  transform: rotate(-3deg) scale(1.06);
+  color: #fff;
+}
+
+.ugly-btn:active {
+  transform: translate(2px, 2px) rotate(1deg);
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  #title {
+    font-size: 34px;
+    letter-spacing: 2px;
+    left: 16px;
+    right: 112px;
+    transform: rotate(var(--title-tilt));
+    text-align: left;
+  }
+  #ticker {
+    top: 72px;
+    font-size: 13px;
+  }
+  .ad-sticker {
+    max-width: 176px;
+    padding: 6px 8px;
+  }
+  .ad-sticker.pos-top-left {
+    top: 114px;
+  }
+  .ad-sticker.pos-top-right {
+    top: 114px;
+  }
+  .ad-sticker.pos-mid-right {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .ugly-top-tools {
+    right: 8px;
+    top: 8px;
+    gap: 4px;
+  }
+  .ugly-mini {
+    font-size: 12px;
+    padding: 3px 6px;
+    letter-spacing: 0;
+    opacity: 0.88;
+  }
+  #title {
+    top: 10px;
+    left: 10px;
+    right: 104px;
+    font-size: 24px;
+    letter-spacing: 1px;
+    -webkit-text-stroke: 1.3px #a020f0;
+    text-shadow: 2px 2px 0 #6a0dad, 4px 4px 0 #000, 0 0 16px #b06cff;
+  }
+  #ticker {
+    top: 52px;
+    height: 28px;
+    line-height: 22px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  #orange {
+    width: 136px;
+    height: 136px;
+    margin: -68px 0 0 -68px;
+    font-size: 66px;
+    border-width: 6px;
+  }
+  #charge-bar-wrap {
+    width: 136px;
+    top: calc(47% + 78px);
+  }
+  #hint {
+    top: calc(47% + 96px);
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .deco {
+    font-size: 28px;
+    opacity: 0.35;
+  }
+  .ad-sticker {
+    max-width: 152px;
+    padding: 5px 7px;
+  }
+  .ad-sticker.pos-top-left {
+    left: 8px;
+    top: 88px;
+  }
+  .ad-sticker.pos-top-right {
+    right: 8px;
+    top: 88px;
+  }
+  .ad-sticker-title,
+  .ad-sticker-body,
+  .ad-sticker-cta {
+    font-size: 12px;
+  }
+  #bar {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 7px 10px 8px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  #stats {
+    line-height: 1.45;
+  }
+  #stats b {
+    font-size: 14px;
+  }
+  .bar-btns {
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .ugly-btn {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-width: 3px;
+    transform: rotate(1deg);
+  }
+}
+
+@media (max-width: 400px) {
+  #title {
+    font-size: 20px;
+    right: 98px;
+  }
+}
+
+@media (max-height: 540px) {
+  #orange {
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    font-size: 58px;
+  }
+  #hint {
+    top: calc(47% + 74px);
+    font-size: 13px;
+  }
+  .ad-sticker {
+    display: none;
+  }
+}
